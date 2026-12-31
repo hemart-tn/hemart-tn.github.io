@@ -2,70 +2,37 @@
   "updatedAt": "2026-12-31",
   "skills": [
     {
-      "id": "structured-ai-skill-specs",
-      "name": "Reusable AI Skill Specs",
-      "category": "AI Workflows",
-      "status": "Daily driver",
-      "tools": ["Google Gemini", "ChatGPT", "Markdown Rules"],
-      "summary": "Turning repetitive coding, debugging, and writing routines into compact Markdown playbooks with explicit inputs, guardrails, and output checks.",
-      "bestFor": "Tasks you repeat every week where ad-hoc chatting drifts in style or misses edge cases.",
-      "promptTitle": "Skill Spec Starter Template",
-      "samplePrompt": "# Skill: <Task Name>\n\n## When to use\nTrigger this workflow whenever I ask to <specific goal>.\n\n## Inputs required\n- Target file or raw log\n- Constraints (framework, runtime, hardware limits)\n\n## Procedure\n1. Inspect existing code or config before suggesting edits.\n2. List root causes or architectural trade-offs in 3 bullets.\n3. Produce the minimal, runnable fix with verification steps.\n\n## Guardrails\n- Do not invent APIs or library flags without checking.\n- Keep wording direct and concrete."
+      "id": "handdrawn-character-icon-design",
+      "name": "Hand-Drawn Character & App Icon Design",
+      "category": "Creative & Design",
+      "status": "Active skill",
+      "tools": ["Google Gemini / Nano Banana", "ChatGPT", "Midjourney", "Flux / SD"],
+      "summary": "Structured illustration workflow for app icons, avatars, and character assets with organic pencil lineart and matte watercolor texture—avoiding the generic glossy AI look while preserving character consistency across multiple AI generators.",
+      "bestFor": "Android/desktop 1:1 adaptive app icons, consistent character sheets, and multi-reference illustrations that need a natural hand-drawn feel.",
+      "promptTitle": "handdrawn-character-icon-design (SKILL.md summary)",
+      "samplePrompt": "# Skill: Hand-Drawn Character & App Icon Design\n\n## 1. Clarify Before Generating\nConfirm 4 points first:\n- Purpose & framing (1:1 Android adaptive icon safe-zone vs half-body avatar vs banner)\n- Reference fidelity (strict facial likeness vs style-only adaptation)\n- Stroke & backdrop (fine pencil + matte cold-press watercolor vs high contrast)\n- Outfit details and final export format\n\n## 2. Anti-Generic-AI Checklist\n- Proportions: Preserve reference jawline and calm almond eye proportions (avoid generic oversized glossy moe eyes).\n- Lineart: Use thin organic graphite/colored pencil lines with varied stroke weight, not thick uniform digital vectors.\n- Coloring: Matte transparent watercolor washes on textured paper with soft gouache highlights—no plastic airbrush gloss or digital lens flares.\n- Cleanliness: Explicit NO text, NO watermark, NO artificial frame, NO unintended accessories.\n\n## 3. Multi-Reference Role Separation\nWhen combining >1 reference image, assign explicit roles:\n- Primary reference: lock facial structure, expression, core outfit, and watercolor texture.\n- Secondary reference: copy ONLY the requested detail (e.g., side hairstyle silhouette) and ignore everything else.\n- Composition/background reference: lock 1:1 headroom and safe zone for 48dp–72dp legibility."
     },
     {
-      "id": "esp32-firmware-debugger",
-      "name": "ESP32 & IoT Serial Diagnostics",
-      "category": "Hardware & IoT",
-      "status": "Production",
-      "tools": ["Google Gemini", "Arduino IDE", "ESP32 / ESP8266", "MQTT"],
-      "summary": "Feeding raw serial monitor dumps, wiring pinouts, and Wi-Fi state transitions into a constrained diagnostic prompt to isolate brownouts, watchdog resets, and MQTT loops fast.",
-      "bestFor": "Embedded C++ bugs where Wi-Fi AP/STA switching, sensor noise, or memory leaks interact.",
-      "promptTitle": "ESP32 Serial & Pinout Triage Prompt",
-      "samplePrompt": "Act as an embedded ESP32 firmware engineer.\n\nBoard: ESP32 DevKit v1 (Arduino core)\nPeripherals & pins: <list sensors and GPIOs>\nNetwork mode: AP + STA with MQTT client\nObserved symptom: <describe crash, freeze, or wrong reading>\n\nSerial output:\n```\n<paste serial log>\n```\n\n1. Identify the top 3 likely root causes (power/strapping pin/watchdog/heap/blocking loop).\n2. Point to the exact line or blocking call causing the failure.\n3. Rewrite only the affected function using non-blocking millis() timing."
+      "id": "reverse-engineering-android",
+      "name": "Android Reverse Engineering & Feature Extension",
+      "category": "Reverse Engineering",
+      "status": "Active skill",
+      "tools": ["jadx", "apktool", "bundletool", "aapt2 / apksigner", "adb"],
+      "summary": "End-to-end workflow for unpacking, analyzing, and cleanly extending internal or authorized Android applications (APK, AAB, XAPK, DEX)—from stack detection and architecture mapping to clean Gradle reconstruction and verification.",
+      "bestFor": "Recovering source architecture, documenting APIs, or adding new features cleanly to owned or officially authorized Android apps.",
+      "promptTitle": "reverse-engineering-android (SKILL.md summary)",
+      "samplePrompt": "# Skill: Reverse Engineering & Feature Extension (Android)\n\nScope: Only for owned, internal team, or officially authorized applications.\n\n## 1. Identify Artifact & Stack\n- Package format: .apk, .aab, or .xapk/split APKs\n- Runtime check: Native Java/Kotlin (classes*.dex), Flutter (libflutter.so/libapp.so), React Native (index.android.bundle), Unity/Capacitor/MAUI\n- Record packageName, versionCode, minSdkVersion, targetSdkVersion from AndroidManifest.xml\n\n## 2. Extract & Decompile into Isolated Workdir\n- Java/Kotlin source: jadx -d workdir/src-java --deobf app.apk\n- Gradle skeleton:    jadx -e -d workdir/gradle-project app.apk\n- Resources/manifest: apktool d app.apk -o workdir/apktool-out\n\n## 3. Map Architecture Before Editing\nDocument entry points (Application, Activities, Services, WorkManager), UI/navigation, ViewModel/Repository state, API endpoints, Room/SQLite schemas, permissions, and third-party libraries.\n\n## 4. Rebuild & Verify\n- Prefer migrating recovered business logic into a clean Gradle project with official dependencies.\n- If patching resources via apktool b, always run zipalign + apksigner sign with the official team keystore.\n- Verify with ./gradlew assembleDebug, adb install -r, and adb logcat."
     },
     {
-      "id": "frontend-ui-architecture",
-      "name": "Zero-Bloat Frontend Systems",
-      "category": "Web & Automation",
-      "status": "Daily driver",
-      "tools": ["HTML5", "Modern CSS", "Vanilla JS", "Google Gemini"],
-      "summary": "Using AI to prototype responsive dashboards, CSS token systems, and accessible layouts without dragging in heavy framework bundles when plain HTML/CSS/JS runs faster.",
-      "bestFor": "ESP32 local web dashboards, personal blogs, documentation hubs, and fast SEO landing pages.",
-      "promptTitle": "Token-First CSS & Layout Prompt",
-      "samplePrompt": "Design a responsive single-file HTML/CSS component with zero external frameworks.\n\nDesign tokens:\n- Background: #060b13, Surface: #0e1722, Border: #1c2936\n- Text: #d5e0e8, Muted: #8fa3b2, Accents: #e5484d and #3aa6c9\n\nRequirements:\n- Semantic HTML5 landmarks and keyboard focus-visible rings\n- Tabular numerals for live telemetry metrics\n- Graceful stacking below 768px with no horizontal overflow\n\nReturn clean CSS custom properties and minimal vanilla JS."
-    },
-    {
-      "id": "python-automation-pipelines",
-      "name": "Stdlib Python Tooling",
-      "category": "Web & Automation",
-      "status": "Active",
-      "tools": ["Python 3", "JSON", "GitHub Actions"],
-      "summary": "Generating lightweight Python scripts that rely strictly on the standard library to parse Markdown, sync GitHub API snapshots, and automate publishing workflows.",
-      "bestFor": "Portable CLI helpers and GitHub Actions jobs that must run cleanly on Windows and Linux without heavy dependencies.",
-      "promptTitle": "Zero-Dependency Python Script Prompt",
-      "samplePrompt": "Write a Python 3.9+ script using ONLY the standard library (no pip packages).\n\nGoal: <describe transformation or API sync>\nInput: <file path or JSON schema>\nOutput: <target artifact>\n\nRequirements:\n- Handle network/file errors gracefully with clear exit codes\n- Keep functions small and readable\n- Add a --dry-run flag so I can inspect changes before writing files."
-    },
-    {
-      "id": "code-review-and-refactor",
-      "name": "Adversarial Code Review",
-      "category": "AI Workflows",
-      "status": "Active",
-      "tools": ["ChatGPT", "Google Gemini", "Git Diff"],
-      "summary": "Running a second-pass AI critique against my own git diff to catch silent regressions, blocking I/O, exposed secrets, and brittle edge cases before pushing to GitHub.",
-      "bestFor": "Pre-commit sanity checks on solo repositories where no second teammate is reviewing PRs.",
-      "promptTitle": "Solo Developer Diff Audit",
-      "samplePrompt": "Review the following git diff like a strict senior reviewer.\n\nFocus strictly on:\n1. Correctness bugs, race conditions, or unhandled error paths\n2. Hardcoded secrets, tokens, or unsafe DOM injection (XSS)\n3. Performance bottlenecks or unnecessary complexity\n\nSkip formatting nitpicks. For each real issue, give file/line, why it fails, and the smallest fix."
-    },
-    {
-      "id": "technical-seo-editing",
-      "name": "Technical Article Refinement",
-      "category": "Prompt Engineering",
-      "status": "Active",
-      "tools": ["Google Gemini", "ChatGPT", "Markdown"],
-      "summary": "Turning raw engineering notes and debug sessions into clear, human-sounding English technical articles with strong structure, real code snippets, and search intent clarity.",
-      "bestFor": "Publishing original tutorials from real project experience without generic AI filler prose.",
-      "promptTitle": "Human-Tone Technical Editor",
-      "samplePrompt": "Edit my rough engineering notes into a clear English blog post.\n\nRules:\n- Keep my first-person technical voice and real observations\n- Strip marketing cliches ('game-changer', 'unlock the power', 'delve into')\n- Preserve all code blocks, hardware pin numbers, and exact error messages\n- Suggest a concise SEO title (<60 chars) and meta description (<155 chars)."
+      "id": "reverse-engineering-windows",
+      "name": "Windows Reverse Engineering & Feature Extension",
+      "category": "Reverse Engineering",
+      "status": "Active skill",
+      "tools": ["ilspycmd / ILSpy", "@electron/asar", "jadx / cfr", "dumpbin", "Ghidra"],
+      "summary": "Systematic workflow for inspecting internal or authorized Windows desktop applications (.NET EXE/DLL, Electron ASAR, Java JAR, Python bundles, and native PE binaries) to recover business logic, map architecture, and plan clean rebuilds.",
+      "bestFor": "Auditing legacy internal Windows tools, recovering lost project structures, or extending authorized desktop software cleanly.",
+      "promptTitle": "reverse-engineering-windows (SKILL.md summary)",
+      "samplePrompt": "# Skill: Reverse Engineering & Feature Extension (Windows)\n\nScope: Only for owned, internal team, or officially authorized applications.\n\n## 1. Detect Tech Stack\n- .NET (WPF/WinForms/MAUI): CLR metadata, *.deps.json, *.runtimeconfig.json\n- Electron: resources/app.asar and chrome_pak\n- JVM Desktop: .jar or Launch4j/jpackage wrappers\n- Python Bundle: python3*.dll, base_library.zip, _internal/\n- Native PE (C/C++/Delphi/Go/Rust): inspect symbols (.pdb) and DLL imports/exports\n\n## 2. Extract into Separate Workdir\n- .NET:     ilspycmd -p -o workdir/dotnet-src path\\to\\App.dll\n- Electron: npx @electron/asar extract \"resources\\app.asar\" \"workdir\\electron-src\"\n- Java/JAR: jadx -d workdir/java-src path\\to\\app.jar\n- Native:   dumpbin /dependents /exports App.exe + Ghidra for module mapping\n\n## 3. Map & Rebuild Cleanly\nDocument entry points (Program.cs / main.js / WinMain), UI bindings, service/API/serial/database layers, and external packages. Restore official NuGet/npm dependencies, verify builds (dotnet build / npm run build), check Windows Event Viewer logs, and commit recovered source to Git."
     }
   ]
 }
