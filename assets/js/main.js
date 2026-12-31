@@ -32,6 +32,7 @@
     mobileBtn.addEventListener("click", () => {
       const open = document.body.classList.toggle("mobile-nav-open");
       mobileBtn.setAttribute("aria-expanded", String(open));
+      mobileBtn.textContent = open ? "Close" : "Menu";
     });
     document.addEventListener("click", (e) => {
       if (!document.body.classList.contains("mobile-nav-open")) return;
@@ -39,6 +40,7 @@
       if (side && !side.contains(e.target) && !mobileBtn.contains(e.target)) {
         document.body.classList.remove("mobile-nav-open");
         mobileBtn.setAttribute("aria-expanded", "false");
+        mobileBtn.textContent = "Menu";
       }
     });
   }
