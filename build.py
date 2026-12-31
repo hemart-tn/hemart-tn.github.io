@@ -1521,6 +1521,11 @@ def build_feeds_and_seo(
     if ads_line:
         write_text(DIST / "ads.txt", ads_line + "\n")
 
+    # Optional custom domain CNAME for GitHub Pages
+    custom_domain = (site.get("customDomain") or "").strip()
+    if custom_domain:
+        write_text(DIST / "CNAME", custom_domain + "\n")
+
     # Optional Google Search Console HTML verification file
     gsc_file = (site.get("googleVerificationFile") or "").strip()
     if gsc_file:
