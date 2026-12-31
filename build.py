@@ -1521,6 +1521,11 @@ def build_feeds_and_seo(
     if ads_line:
         write_text(DIST / "ads.txt", ads_line + "\n")
 
+    # Optional Google Search Console HTML verification file
+    gsc_file = (site.get("googleVerificationFile") or "").strip()
+    if gsc_file:
+        write_text(DIST / gsc_file, f"google-site-verification: {gsc_file}\n")
+
     # Prevent GitHub Pages Jekyll processing
     write_text(DIST / ".nojekyll", "")
 

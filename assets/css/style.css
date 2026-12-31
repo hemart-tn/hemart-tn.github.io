@@ -655,6 +655,12 @@ body.sidebar-collapsed .main-wrap {
   box-shadow: 0 0 0 2px var(--ink), 0 0 20px rgba(255, 107, 102, 0.8);
 }
 
+.ribbon-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
 .ribbon-name {
   font-family: var(--font-title);
   font-size: 21px;
@@ -1981,8 +1987,7 @@ details.disclosure > summary:hover {
     margin-top: 0;
   }
   .ribbon-text {
-    display: flex;
-    flex-direction: column;
+    align-items: flex-start;
   }
   .page-wrap {
     padding: 20px 22px 56px 22px;
