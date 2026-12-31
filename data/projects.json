@@ -1,0 +1,119 @@
+{
+  "openSource": [
+    {
+      "repo": "hemart-tn-ESP32-Smart-IoT-Dashboard-AP-STA-MQTT",
+      "name": "ESP32 Smart IoT Dashboard",
+      "description": "Dual-mode AP + STA web dashboard on ESP32 with live MQTT telemetry and device control.",
+      "language": "C++",
+      "codeUrl": "https://github.com/hemart-tn/hemart-tn-ESP32-Smart-IoT-Dashboard-AP-STA-MQTT",
+      "websiteUrl": "",
+      "icon": "chip",
+      "featured": true
+    },
+    {
+      "repo": "Smart-Fire-Extinguisher-Sonar-System-With-IoT",
+      "name": "Smart Fire Extinguisher Sonar",
+      "description": "IoT-connected fire detection and ultrasonic sonar targeting prototype built on embedded hardware.",
+      "language": "C++",
+      "codeUrl": "https://github.com/hemart-tn/Smart-Fire-Extinguisher-Sonar-System-With-IoT",
+      "websiteUrl": "",
+      "icon": "flame",
+      "featured": true
+    },
+    {
+      "repo": "water-level-iot-esp8266",
+      "name": "Water Level IoT Monitor",
+      "description": "Real-time tank level monitoring using ESP8266, HC-SR04 ultrasonic sensor, Blynk, and LCD readout.",
+      "language": "C++",
+      "codeUrl": "https://github.com/hemart-tn/water-level-iot-esp8266",
+      "websiteUrl": "",
+      "icon": "drop",
+      "featured": true
+    },
+    {
+      "repo": "firefighterrobot1",
+      "name": "Firefighter Robot Control",
+      "description": "Control logic and web-assisted interface for an autonomous firefighter robot build.",
+      "language": "JavaScript",
+      "codeUrl": "https://github.com/hemart-tn/firefighterrobot1",
+      "websiteUrl": "",
+      "icon": "bot",
+      "featured": true
+    },
+    {
+      "repo": "Traffic-Light-Pertigaan-2-Mode-dengan-Countdown",
+      "name": "Dual-Mode Traffic Controller",
+      "description": "Three-way intersection traffic light controller with two operating modes and countdown display.",
+      "language": "C++",
+      "codeUrl": "https://github.com/hemart-tn/Traffic-Light-Pertigaan-2-Mode-dengan-Countdown",
+      "websiteUrl": "",
+      "icon": "signal",
+      "featured": true
+    },
+    {
+      "repo": "ESP32-IoT-Dashboard-AP-and-STA",
+      "name": "ESP32 AP & STA Dashboard",
+      "description": "Lightweight local web dashboard running directly on ESP32 in simultaneous AP and STA modes.",
+      "language": "C++",
+      "codeUrl": "https://github.com/hemart-tn/ESP32-IoT-Dashboard-AP-and-STA",
+      "websiteUrl": "",
+      "icon": "network",
+      "featured": true
+    }
+  ],
+  "archived": [
+    {
+      "repo": "ESP32-STATION-STA",
+      "name": "ESP32 Station Mode Template",
+      "description": "Minimal ESP32 Wi-Fi station mode starter experiment for local network testing.",
+      "language": "JavaScript",
+      "codeUrl": "https://github.com/hemart-tn/ESP32-STATION-STA",
+      "websiteUrl": ""
+    },
+    {
+      "repo": "IoT-ESP32-ACCESS-POINT-MODE",
+      "name": "ESP32 Access Point Mode",
+      "description": "Standalone ESP32 soft-AP hotspot firmware for offline device configuration.",
+      "language": "C++",
+      "codeUrl": "https://github.com/hemart-tn/IoT-ESP32-ACCESS-POINT-MODE",
+      "websiteUrl": ""
+    }
+  ],
+  "closedSource": [
+    {
+      "name": "Personal AI Skill Library",
+      "description": "Private collection of custom agent instructions, visual asset prompts, and automation playbooks used daily across projects.",
+      "tag": "Internal workflows"
+    }
+  ],
+  "tools": [
+    {
+      "name": "AI Skills & Prompt Drawer",
+      "description": "Copy-ready AI workflows and prompt templates for embedded debugging, frontend UI, and Python scripting.",
+      "url": "/skills/",
+      "tag": "Built-in",
+      "icon": "spark"
+    },
+    {
+      "name": "GitHub & Agent Telemetry",
+      "description": "Live GitHub repository metrics, language share, recent activity heatmap, and optional AI usage log board.",
+      "url": "/telemetry/",
+      "tag": "Live data",
+      "icon": "pulse"
+    },
+    {
+      "name": "RSS & LLM Feed",
+      "description": "Machine-readable RSS feed (/feed.xml) and plain-text site index (/llms.txt) for readers and AI agents.",
+      "url": "/llms.txt",
+      "tag": "Feeds",
+      "icon": "doc"
+    },
+    {
+      "name": "GitHub Profile (hemart-tn)",
+      "description": "Source repositories, hardware schematics notes, and commit history on GitHub.",
+      "url": "https://github.com/hemart-tn",
+      "tag": "External",
+      "icon": "code"
+    }
+  ]
+}

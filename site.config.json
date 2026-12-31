@@ -1,0 +1,102 @@
+{
+  "site": {
+    "name": "hemart",
+    "title": "Hema — AI Skills, IoT & Engineering Notes",
+    "tagline": "Frontend developer and IoT tinkerer from Indonesia writing practical notes on AI workflows, ESP32 systems, and web engineering.",
+    "url": "https://hemart-tn.github.io",
+    "language": "en",
+    "locale": "en_US",
+    "copyrightHolder": "Hema Tata Nugraha",
+    "heroBackgroundImage": "",
+    "heroBackgroundVideo": ""
+  },
+  "author": {
+    "name": "Hema Tata Nugraha",
+    "shortName": "Hema",
+    "handle": "hemart-tn",
+    "role": "Frontend Developer & IoT Enthusiast",
+    "location": "Indonesia",
+    "bio": "I build web interfaces, ESP32 IoT devices, and repeatable AI workflows. Most of this site is a working notebook of the skills I reuse, the hardware and web projects I ship, and live telemetry from my public GitHub activity.",
+    "email": "hematatanugraha.sn@gmail.com",
+    "github": "https://github.com/hemart-tn",
+    "linkedin": "https://www.linkedin.com/in/hema-tata-nugraha-0a41a63b5/",
+    "instagram": "https://www.instagram.com/hema.vrx/",
+    "discord": "https://discord.com/users/1489963153088315444",
+    "paypal": "https://www.paypal.me/HemaTN",
+    "stack": [
+      "HTML5 & CSS",
+      "JavaScript / JSON",
+      "Python",
+      "C++ / Arduino",
+      "ESP32 & ESP8266",
+      "MQTT & IoT",
+      "Google Gemini",
+      "ChatGPT & AI Agents"
+    ]
+  },
+  "pages": {
+    "blog": {
+      "enabled": true,
+      "label": "Writing",
+      "navIcon": "writing",
+      "showOnHome": true,
+      "homeLimit": 4
+    },
+    "skills": {
+      "enabled": true,
+      "label": "AI Skills",
+      "navIcon": "skills",
+      "showOnHome": true,
+      "homeLimit": 6
+    },
+    "projects": {
+      "enabled": true,
+      "label": "Projects",
+      "navIcon": "projects",
+      "showOnHome": true
+    },
+    "tools": {
+      "enabled": true,
+      "label": "Tools",
+      "navIcon": "tools",
+      "showOnHome": true
+    },
+    "telemetry": {
+      "enabled": true,
+      "label": "Telemetry",
+      "navIcon": "telemetry",
+      "showOnHome": true
+    },
+    "about": {
+      "enabled": true,
+      "label": "Profile",
+      "navIcon": "profile",
+      "showOnHome": false
+    },
+    "contact": {
+      "enabled": true,
+      "label": "Contact",
+      "navIcon": "contact",
+      "showOnHome": false
+    }
+  },
+  "monetization": {
+    "adsenseEnabled": false,
+    "adsenseClientId": "",
+    "adsTxtLine": "",
+    "slots": {
+      "blogTop": "",
+      "articleInline": "",
+      "articleBottom": ""
+    },
+    "showSupportLink": true,
+    "supportLabel": "Support via PayPal",
+    "supportUrl": "https://www.paypal.me/HemaTN"
+  },
+  "telemetry": {
+    "githubUsername": "hemart-tn",
+    "liveClientRefresh": true,
+    "refreshMinutes": 15,
+    "agentFeedEnabled": true
+  }
+}
