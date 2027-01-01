@@ -21,10 +21,13 @@
     "bio": "I build web interfaces, ESP32 IoT devices, and repeatable AI workflows. Most of this site is a working notebook of the skills I reuse, the hardware and web projects I ship, and live telemetry from my public GitHub activity.",
     "email": "hello@hemartdev.com",
     "github": "https://github.com/hemart-tn",
-    "linkedin": "https://www.linkedin.com/in/hema-tata-nugraha-0a41a63b5/",
+    "linkedin": "https://www.linkedin.com/in/hema-tata-nugraha-9b1244454/",
     "instagram": "https://www.instagram.com/hema.vrx/",
+    "facebook": "https://www.facebook.com/hema.nugraha.5",
     "discord": "https://discord.com/users/1489963153088315444",
-    "paypal": "https://www.paypal.me/HemaTN",
+    "whatsapp": "https://wa.me/6285117239129",
+    "wechat": "https://u.wechat.com/kAAR8iwWLBLt8hIas2zIC-w",
+    "paypal": "https://www.paypal.me/hemabank",
     "stack": [
       "HTML5 & CSS",
       "JavaScript / JSON",
@@ -93,7 +96,7 @@
     },
     "showSupportLink": true,
     "supportLabel": "Support via PayPal",
-    "supportUrl": "https://www.paypal.me/HemaTN"
+    "supportUrl": "https://www.paypal.me/hemabank"
   },
   "telemetry": {
     "githubUsername": "hemart-tn",

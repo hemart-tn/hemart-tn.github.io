@@ -911,7 +911,7 @@ def build_home(
             "alternateName": author["handle"],
             "url": site["url"],
             "jobTitle": author["role"],
-            "sameAs": [u for u in [author.get("github"), author.get("linkedin"), author.get("instagram")] if u],
+            "sameAs": [u for u in [author.get("github"), author.get("linkedin"), author.get("instagram"), author.get("facebook")] if u],
         },
         ensure_ascii=False,
     )
@@ -1257,12 +1257,15 @@ def build_about_page(config: dict[str, Any]) -> str:
 def build_contact_page(config: dict[str, Any]) -> str:
     a = config["author"]
     channels = [
-        ("Email", a["email"], f"mailto:{a['email']}", "Best for collaborations, technical questions, or sponsorship inquiries."),
-        ("GitHub", f"@{a['handle']}", a["github"], "Open issues, inspect repositories, or follow code updates."),
-        ("LinkedIn", a["name"], a["linkedin"], "Professional background and direct messages."),
-        ("Instagram", "@hema.vrx", a["instagram"], "Casual updates and personal posts."),
-        ("Discord", "Direct profile", a["discord"], "Chat about web dev, ESP32 builds, or AI workflows."),
-        ("PayPal", "paypal.me/HemaTN", a["paypal"], "Optional tip jar if a guide or project saved you time."),
+        ("Email", a.get("email", ""), f"mailto:{a['email']}" if a.get("email") else "", "Best for collaborations, technical questions, or sponsorship inquiries."),
+        ("GitHub", f"@{a.get('handle', '')}", a.get("github", ""), "Open issues, inspect repositories, or follow code updates."),
+        ("LinkedIn", a.get("name", ""), a.get("linkedin", ""), "Professional background and direct messages."),
+        ("Instagram", "@hema.vrx", a.get("instagram", ""), "Casual updates and personal posts."),
+        ("Facebook", "hema.nugraha.5", a.get("facebook", ""), "Connect on Facebook."),
+        ("Discord", "Direct profile", a.get("discord", ""), "Chat about web dev, ESP32 builds, or AI workflows."),
+        ("WhatsApp", "wa.me/6285117239129", a.get("whatsapp", ""), "Quick direct message via WhatsApp."),
+        ("WeChat", "Connect on WeChat", a.get("wechat", ""), "Direct WeChat profile link."),
+        ("PayPal", "paypal.me/hemabank", a.get("paypal", ""), "Optional tip jar if a guide or project saved you time."),
     ]
     cards = "".join(
         f"""<article class="entry">
@@ -1543,12 +1546,12 @@ def build() -> None:
     posts = load_posts()
 
     if DIST.exists():
-        shutil.rmtree(DIST)
+        shutil.rmtree(DIST, ignore_errors=True)
     DIST.mkdir(parents=True, exist_ok=True)
 
     # Copy static assets and JSON data snapshots
-    shutil.copytree(ASSETS_DIR, DIST / "assets")
-    shutil.copytree(DATA_DIR, DIST / "data")
+    shutil.copytree(ASSETS_DIR, DIST / "assets", dirs_exist_ok=True)
+    shutil.copytree(DATA_DIR, DIST / "data", dirs_exist_ok=True)
 
     # Build homepage
     write_text(DIST / "index.html", build_home(config, posts, skills, projects_data, telemetry))
